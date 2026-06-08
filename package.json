@@ -1,0 +1,11 @@
+{
+  "name": "english-learning-miniapp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "verify": "node scripts/verify.js",
+    "openspec:status": "openspec status --change add-v1-english-learning-miniapp",
+    "openspec:validate": "openspec validate add-v1-english-learning-miniapp"
+  }
+}
+

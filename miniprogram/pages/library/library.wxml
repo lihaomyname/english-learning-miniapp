@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="section">
+    <view class="title">我的卡片</view>
+    <input class="input search" placeholder="搜索中英文" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" bindconfirm="loadCards" />
+  </view>
+
+  <scroll-view class="tag-scroll" scroll-x>
+    <text class="tag {{!activeTag ? 'tag-active' : ''}}" bindtap="selectTag" data-tag="">全部</text>
+    <text wx:for="{{tags}}" wx:key="*this" class="tag {{activeTag === item ? 'tag-active' : ''}}" bindtap="selectTag" data-tag="{{item}}">{{item}}</text>
+  </scroll-view>
+
+  <view wx:if="{{!cards.length}}" class="card empty">还没有匹配的卡片。</view>
+  <view wx:for="{{cards}}" wx:key="_id" class="card sentence-card" bindtap="goDetail" data-id="{{item._id}}">
+    <view class="sentence-en">{{item.sourceText}}</view>
+    <view class="sentence-cn">{{item.translatedText}}</view>
+    <view class="status">{{item.masteryStatus}}</view>
+  </view>
+</view>
+

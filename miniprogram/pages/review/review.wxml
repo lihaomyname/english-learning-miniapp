@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="section">
+    <view class="title">复习模式</view>
+    <view class="subtitle">{{currentIndex + 1}} / {{cards.length || 0}}</view>
+  </view>
+
+  <view wx:if="{{currentCard}}" class="section card review-card">
+    <view class="sentence-en">{{currentCard.sourceText}}</view>
+    <view class="answer-box {{answerVisible ? '' : 'answer-hidden'}}">
+      <view wx:if="{{answerVisible}}" class="sentence-cn">{{currentCard.translatedText}}</view>
+      <view wx:else class="hidden-text">先想一想中文意思和使用场景</view>
+    </view>
+    <button class="ghost-button" bindtap="play">播放发音</button>
+    <button wx:if="{{!answerVisible}}" class="secondary-button show-button" bindtap="showAnswer">显示答案</button>
+  </view>
+
+  <view wx:if="{{currentCard && answerVisible}}" class="actions">
+    <button class="primary-button" loading="{{saving}}" bindtap="markRemembered">记住了</button>
+    <button class="ghost-button" loading="{{saving}}" bindtap="markNotRemembered">没记住</button>
+  </view>
+
+  <view wx:if="{{!currentCard}}" class="card empty">
+    <view class="section-title">今天没有可复习卡片</view>
+    <view class="subtitle">先记录一句表达，之后这里会出现复习任务。</view>
+    <button class="primary-button" bindtap="goCapture">去记录</button>
+  </view>
+</view>
+

@@ -1,0 +1,30 @@
+.login-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero {
+  margin-bottom: 56rpx;
+}
+
+.login-card {
+  padding: 36rpx;
+}
+
+.card-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.login-button {
+  margin-top: 36rpx;
+}
+
+.error {
+  color: #b42318;
+  font-size: 26rpx;
+  margin-top: 20rpx;
+}
+

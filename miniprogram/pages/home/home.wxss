@@ -1,0 +1,56 @@
+.header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.capture-button {
+  margin: 0;
+  min-width: 152rpx;
+}
+
+.warning-card {
+  border-color: rgba(190, 104, 28, 0.24);
+}
+
+.warning-title,
+.card-title,
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.review-card {
+  background: #e7f4ef;
+}
+
+.metric {
+  color: #0f766e;
+  font-size: 72rpx;
+  font-weight: 800;
+}
+
+.nav-grid {
+  display: grid;
+  gap: 20rpx;
+  grid-template-columns: 1fr 1fr;
+}
+
+.sentence-card {
+  margin-top: 18rpx;
+}
+
+.sentence-en {
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sentence-cn,
+.empty {
+  color: #65758b;
+  font-size: 26rpx;
+  line-height: 1.5;
+  margin-top: 12rpx;
+}
+

@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="section header">
+    <view>
+      <view class="title">今天学一句</view>
+      <view class="subtitle">收录、复习、再说顺一点。</view>
+    </view>
+    <button class="primary-button capture-button" bindtap="goCapture">记录</button>
+  </view>
+
+  <view wx:if="{{usage.warning || usage.hardStopped || !usage.translationEnabled}}" class="section card warning-card">
+    <view class="warning-title">翻译额度提醒</view>
+    <view class="subtitle">
+      <block wx:if="{{usage.hardStopped}}">本月自动翻译已暂停，可继续手动保存卡片。</block>
+      <block wx:elif="{{!usage.translationEnabled}}">自动翻译当前关闭，可继续手动保存卡片。</block>
+      <block wx:else>本月免费翻译额度接近上限。</block>
+    </view>
+  </view>
+
+  <view class="section card review-card" bindtap="goReview">
+    <view class="metric">{{reviewCount}}</view>
+    <view class="card-title">今日建议复习</view>
+    <view class="subtitle">先回忆，再显示答案。</view>
+  </view>
+
+  <view class="section nav-grid">
+    <button class="secondary-button" bindtap="goCapture">快速记录</button>
+    <button class="ghost-button" bindtap="goLibrary">我的卡片</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">最近添加</view>
+    <view wx:if="{{!recentCards.length}}" class="empty card">还没有卡片，先记录一句今天会用到的表达。</view>
+    <view wx:for="{{recentCards}}" wx:key="_id" class="card sentence-card" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="sentence-en">{{item.sourceText}}</view>
+      <view class="sentence-cn">{{item.translatedText}}</view>
+      <view class="tag-row">
+        <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+

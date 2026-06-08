@@ -1,0 +1,51 @@
+.review-card {
+  min-height: 560rpx;
+}
+
+.sentence-en {
+  font-size: 42rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.answer-box {
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 36rpx 0 24rpx;
+  min-height: 180rpx;
+  padding: 28rpx;
+}
+
+.answer-hidden {
+  background: repeating-linear-gradient(135deg, #fff 0, #fff 16rpx, #f7f2e8 16rpx, #f7f2e8 32rpx);
+}
+
+.sentence-cn {
+  color: #344054;
+  font-size: 32rpx;
+  line-height: 1.5;
+}
+
+.hidden-text,
+.empty {
+  color: #65758b;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.show-button {
+  margin-top: 20rpx;
+}
+
+.actions {
+  display: grid;
+  gap: 20rpx;
+  grid-template-columns: 1fr 1fr;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+

@@ -1,0 +1,53 @@
+.language-row,
+.bottom-actions {
+  align-items: center;
+  display: grid;
+  gap: 20rpx;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 20rpx;
+}
+
+.small-button,
+.note-button {
+  font-size: 26rpx;
+  margin: 0;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.result-textarea {
+  min-height: 140rpx;
+}
+
+.hint {
+  color: #be681c;
+  font-size: 24rpx;
+  margin-top: 12rpx;
+}
+
+.tag-active {
+  background: #0f766e;
+  color: #fff;
+}
+
+.note-button {
+  margin-top: 18rpx;
+}
+
+.note-item {
+  background: #fff;
+  border-radius: 10rpx;
+  color: #344054;
+  font-size: 26rpx;
+  margin-top: 12rpx;
+  padding: 16rpx;
+}
+
+.bottom-actions {
+  padding-bottom: 36rpx;
+}
+

@@ -1,0 +1,45 @@
+.detail-card {
+  margin-top: 12rpx;
+}
+
+.sentence-en {
+  font-size: 40rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.sentence-cn {
+  color: #344054;
+  font-size: 30rpx;
+  line-height: 1.5;
+  margin-top: 20rpx;
+}
+
+.actions {
+  display: grid;
+  gap: 20rpx;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 28rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.note-item,
+.empty {
+  background: #fff;
+  border-radius: 10rpx;
+  color: #65758b;
+  font-size: 26rpx;
+  line-height: 1.5;
+  margin-top: 12rpx;
+  padding: 16rpx;
+}
+
+.save-button {
+  margin-top: 20rpx;
+}
+

@@ -1,0 +1,14 @@
+<view class="page login-page">
+  <view class="hero">
+    <view class="title">英语记忆</view>
+    <view class="subtitle">把每天遇到的一句话，变成以后真正会用的表达。</view>
+  </view>
+
+  <view class="card login-card">
+    <view class="card-title">登录后开始学习</view>
+    <view class="subtitle">登录用于保存你的句子卡片，并保护免费翻译额度。</view>
+    <button class="primary-button login-button" loading="{{loading}}" bindtap="handleLogin">微信登录</button>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+  </view>
+</view>
+

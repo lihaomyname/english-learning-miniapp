@@ -1,0 +1,37 @@
+.search {
+  margin-top: 24rpx;
+}
+
+.tag-scroll {
+  margin-bottom: 24rpx;
+  white-space: nowrap;
+}
+
+.tag-active {
+  background: #0f766e;
+  color: #fff;
+}
+
+.sentence-card {
+  margin-bottom: 18rpx;
+}
+
+.sentence-en {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.sentence-cn,
+.empty {
+  color: #65758b;
+  font-size: 26rpx;
+  line-height: 1.5;
+  margin-top: 12rpx;
+}
+
+.status {
+  color: #0f766e;
+  font-size: 24rpx;
+  margin-top: 14rpx;
+}
+
