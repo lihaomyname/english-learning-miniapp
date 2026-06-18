@@ -1,4 +1,5 @@
 const cloud = require('wx-server-sdk');
+const { dateKeyAfterDays } = require('./review-schedule');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
@@ -41,6 +42,9 @@ exports.main = async (event = {}) => {
     reviewCount: 0,
     rememberedCount: 0,
     notRememberedCount: 0,
+    reviewStage: 0,
+    nextReviewDate: dateKeyAfterDays(1),
+    lastReviewedDay: '',
     lastReviewedAt: null,
     createdAt: now,
     updatedAt: now
@@ -52,4 +56,3 @@ exports.main = async (event = {}) => {
     cardId: result._id
   };
 };
-

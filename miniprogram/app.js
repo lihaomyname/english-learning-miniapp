@@ -20,7 +20,13 @@ App({
       env: CLOUD_ENV_ID,
       traceUser: true
     });
+    if (wx.setInnerAudioOption) {
+      wx.setInnerAudioOption({
+        obeyMuteSwitch: false,
+        speakerOn: true,
+        mixWithOther: true
+      });
+    }
     this.globalData.cloudReady = true;
   }
 });
-

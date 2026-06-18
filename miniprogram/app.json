@@ -8,12 +8,16 @@
     "pages/review/review"
   ],
   "window": {
-    "navigationBarTitleText": "英语记忆",
-    "navigationBarBackgroundColor": "#f7f2e8",
+    "navigationBarTitleText": "口袋英语",
+    "navigationBarBackgroundColor": "#fbf6ec",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f7f2e8"
+    "backgroundColor": "#fbf6ec"
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "用于跟读录音并进行英语口语测评"
+    }
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }
-

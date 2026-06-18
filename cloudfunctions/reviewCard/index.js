@@ -1,4 +1,5 @@
 const cloud = require('wx-server-sdk');
+const { nextSchedule } = require('./review-schedule');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
@@ -23,10 +24,12 @@ exports.main = async (event = {}) => {
 
   const owned = await db.collection('sentence_cards').where({ _id: cardId, userId: user._id }).limit(1).get();
   if (!owned.data.length) return { ok: false, code: 'NOT_FOUND', message: '卡片不存在' };
+  const schedule = nextSchedule(owned.data[0].reviewStage, result === 'remembered');
 
   await db.collection('sentence_cards').doc(cardId).update({
     data: {
       masteryStatus: result,
+      ...schedule,
       reviewCount: _.inc(1),
       rememberedCount: result === 'remembered' ? _.inc(1) : _.inc(0),
       notRememberedCount: result === 'notRemembered' ? _.inc(1) : _.inc(0),
@@ -37,4 +40,3 @@ exports.main = async (event = {}) => {
 
   return { ok: true };
 };
-

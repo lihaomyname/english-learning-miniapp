@@ -97,7 +97,13 @@ Page({
   },
 
   play() {
-    playPronunciation({ pronunciationAudioUrl: '', pronunciationText: this.data.sourceText });
+    const targetLanguage = this.data.targetOptions[this.data.targetIndex].value || (/[\u4e00-\u9fa5]/.test(this.data.sourceText) ? 'en' : 'zh');
+    playPronunciation({
+      sourceText: this.data.sourceText,
+      translatedText: this.data.translatedText,
+      sourceLanguage: this.data.sourceLanguage,
+      targetLanguage
+    });
   },
 
   async saveCard() {
@@ -110,12 +116,13 @@ Page({
     this.setData({ saving: true });
     try {
       const targetLanguage = this.data.targetOptions[this.data.targetIndex].value || (/[\u4e00-\u9fa5]/.test(sourceText) ? 'en' : 'zh');
+      const pronunciationText = targetLanguage === 'en' ? translatedText : sourceText;
       const result = await cloud.createCard({
         sourceText,
         translatedText,
         sourceLanguage: this.data.sourceLanguage,
         targetLanguage,
-        pronunciationText: sourceText,
+        pronunciationText,
         tags: this.data.selectedTags,
         wordNotes: this.data.wordNotes
       });

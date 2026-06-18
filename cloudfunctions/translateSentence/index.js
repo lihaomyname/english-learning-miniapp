@@ -134,12 +134,14 @@ function formatAmzDate(date) {
 
 function postJson({ host, path, query, headers, body }) {
   return new Promise((resolve, reject) => {
+    const timeoutMs = Number(process.env.VOLCENGINE_TRANSLATE_TIMEOUT_MS || 8000);
     const req = https.request(
       {
         host,
         path: `${path}?${query}`,
         method: 'POST',
-        headers
+        headers,
+        timeout: timeoutMs
       },
       (res) => {
         let raw = '';
@@ -157,14 +159,17 @@ function postJson({ host, path, query, headers, body }) {
     );
 
     req.on('error', reject);
+    req.on('timeout', () => {
+      req.destroy(new Error(`Translation provider request timed out after ${timeoutMs}ms`));
+    });
     req.write(body);
     req.end();
   });
 }
 
 async function callVolcengineTranslate({ text, sourceLanguage, targetLanguage }) {
-  const accessKey = process.env.VOLCENGINE_ACCESS_KEY_ID;
-  const secretKey = process.env.VOLCENGINE_SECRET_ACCESS_KEY;
+  const accessKey = process.env.VOLCENGINE_ACCESS_KEY_ID || process.env.VOLCENGINE_AK;
+  const secretKey = process.env.VOLCENGINE_SECRET_ACCESS_KEY || process.env.VOLCENGINE_SK;
   if (!accessKey || !secretKey) {
     throw new Error('Volcengine credentials are not configured');
   }
@@ -329,4 +334,3 @@ exports.main = async (event = {}) => {
     usageWarning: nextGlobalChars >= config.globalMonthlyWarningLimit
   });
 };
-

@@ -1,7 +1,9 @@
 const CLOUD_ENV_ID = 'cloud1-d9g489ndv288a4267';
+const LOCAL_FALLBACK_ENABLED = true;
 
 module.exports = {
   CLOUD_ENV_ID,
+  LOCAL_FALLBACK_ENABLED,
   LIMITS: {
     singleInputCharLimit: 300,
     userDailyRequestLimit: 30,

@@ -1,4 +1,5 @@
 const cloud = require('wx-server-sdk');
+const { dateKey, isDue } = require('./review-schedule');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
@@ -30,6 +31,32 @@ async function getConfig() {
   return { ...DEFAULT_CONFIG, ...(doc && doc.data ? doc.data : {}) };
 }
 
+async function getActiveCards(userId) {
+  const pageSize = 100;
+  const cards = [];
+  let page = 0;
+  let batch = [];
+
+  do {
+    const result = await db.collection('sentence_cards')
+      .where({ userId, deletedAt: _.exists(false) })
+      .skip(page * pageSize)
+      .limit(pageSize)
+      .get();
+    batch = result.data || [];
+    cards.push(...batch);
+    page += 1;
+  } while (batch.length === pageSize);
+
+  return cards;
+}
+
+function timeValue(value) {
+  if (!value) return 0;
+  if (typeof value.getTime === 'function') return value.getTime();
+  return new Date(value).getTime() || 0;
+}
+
 exports.main = async () => {
   const { OPENID } = cloud.getWXContext();
   if (!OPENID) return { ok: false, code: 'UNAUTHENTICATED', message: '请先登录' };
@@ -38,22 +65,19 @@ exports.main = async () => {
   if (!user) return { ok: false, code: 'USER_NOT_FOUND', message: '请重新登录' };
 
   const config = await getConfig();
-  const recent = await db
-    .collection('sentence_cards')
-    .where({ userId: user._id })
-    .orderBy('updatedAt', 'desc')
-    .limit(5)
-    .get();
-
-  const review = await db
-    .collection('sentence_cards')
-    .where({
-      userId: user._id,
-      masteryStatus: _.neq('remembered')
-    })
-    .orderBy('updatedAt', 'asc')
-    .limit(20)
-    .get();
+  const cards = await getActiveCards(user._id);
+  const today = dateKey();
+  const recentCards = cards
+    .slice()
+    .sort((left, right) => timeValue(right.updatedAt) - timeValue(left.updatedAt))
+    .slice(0, 5);
+  const pendingCards = cards
+    .filter((card) => isDue(card, today))
+    .sort((left, right) => {
+      const dateOrder = String(left.nextReviewDate || '').localeCompare(String(right.nextReviewDate || ''));
+      return dateOrder || timeValue(left.updatedAt) - timeValue(right.updatedAt);
+    });
+  const reviewedTodayCount = cards.filter((card) => card.lastReviewedDay === today).length;
 
   const usage = await db.collection('usage_counters').where({
     scope: 'global',
@@ -64,9 +88,11 @@ exports.main = async () => {
 
   return {
     ok: true,
-    recentCards: recent.data,
-    reviewCount: review.data.length,
-    reviewCards: review.data,
+    recentCards,
+    totalCardCount: cards.length,
+    reviewCount: pendingCards.length,
+    reviewedTodayCount,
+    reviewCards: pendingCards.slice(0, 20),
     usage: {
       globalMonthlyCharsUsed: globalUsage.charsUsed || 0,
       warning: (globalUsage.charsUsed || 0) >= config.globalMonthlyWarningLimit,
@@ -76,4 +102,3 @@ exports.main = async () => {
     }
   };
 };
-

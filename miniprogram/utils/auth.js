@@ -19,8 +19,8 @@ function requireLogin() {
   return true;
 }
 
-async function login() {
-  const result = await cloud.login();
+async function login(profile = {}) {
+  const result = await cloud.login(profile);
   if (!result.ok) {
     throw new Error(result.message || '登录失败');
   }
@@ -34,4 +34,3 @@ module.exports = {
   requireLogin,
   login
 };
-

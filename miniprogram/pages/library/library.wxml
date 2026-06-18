@@ -1,6 +1,9 @@
 <view class="page">
-  <view class="section">
+  <view class="page-heading">
     <view class="title">我的卡片</view>
+  </view>
+
+  <view class="section">
     <input class="input search" placeholder="搜索中英文" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" bindconfirm="loadCards" />
   </view>
 
@@ -9,11 +12,47 @@
     <text wx:for="{{tags}}" wx:key="*this" class="tag {{activeTag === item ? 'tag-active' : ''}}" bindtap="selectTag" data-tag="{{item}}">{{item}}</text>
   </scroll-view>
 
+  <view class="library-meta">共 {{cards.length}} 张卡片</view>
   <view wx:if="{{!cards.length}}" class="card empty">还没有匹配的卡片。</view>
-  <view wx:for="{{cards}}" wx:key="_id" class="card sentence-card" bindtap="goDetail" data-id="{{item._id}}">
-    <view class="sentence-en">{{item.sourceText}}</view>
-    <view class="sentence-cn">{{item.translatedText}}</view>
-    <view class="status">{{item.masteryStatus}}</view>
+  <view wx:for="{{cards}}" wx:key="_id" class="swipe-area">
+    <view class="delete-panel {{item.deleteRevealed ? 'delete-panel-visible' : ''}} {{item.deleteArmed ? 'delete-panel-armed' : ''}}" bindtap="deleteFromButton" data-id="{{item._id}}">
+      <view class="delete-icon">×</view>
+      <view class="delete-text">{{item.deleteArmed ? '松手删除' : '删除'}}</view>
+    </view>
+    <view
+      class="swipe-card"
+      style="transform: translateX({{item.swipeX || 0}}px);"
+      bindtouchstart="onSwipeStart"
+      bindtouchmove="onSwipeMove"
+      bindtouchend="onSwipeEnd"
+      bindtouchcancel="onSwipeEnd"
+      data-id="{{item._id}}"
+    >
+      <view class="sentence-card" bindtap="goDetail" data-id="{{item._id}}">
+        <view class="card-main">
+          <view class="sentence-en">{{item.sourceText}}</view>
+          <view class="sentence-cn">{{item.translatedText}}</view>
+        </view>
+        <view class="card-meta">
+          <text class="status status-{{item.masteryStatus}}">{{item.masteryStatus}}</text>
+          <view class="card-tags">
+            <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="mini-tag">{{tag}}</text>
+          </view>
+        </view>
+        <view class="play-pill">▶</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{undoVisible}}" class="undo-bar">
+    <text>已删除</text>
+    <text class="undo-action" bindtap="undoDelete">撤销</text>
+  </view>
+
+  <view class="fake-tabbar">
+    <view class="tab-item" bindtap="goHome">首页</view>
+    <view class="tab-item active">卡片</view>
+    <view class="tab-item" bindtap="goReview">复习</view>
+    <view class="tab-item disabled" bindtap="showComingSoon">我的</view>
   </view>
 </view>
-

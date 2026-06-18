@@ -15,6 +15,8 @@ Create these collections:
 - `users`
 - `sentence_cards`
 - `translation_cache`
+- `speech_cache`
+- `pronunciation_evaluations`
 - `usage_counters`
 - `app_config`
 
@@ -49,6 +51,10 @@ Install dependencies and upload these functions from WeChat Developer Tools:
 - `updateCard`
 - `reviewCard`
 - `getHomeSummary`
+- `synthesizeSpeech`
+- `evaluatePronunciation`
+- `deleteCard`
+- `restoreCard`
 
 Configure these environment variables for `translateSentence`:
 
@@ -56,6 +62,23 @@ Configure these environment variables for `translateSentence`:
 - `VOLCENGINE_SECRET_ACCESS_KEY`
 - `VOLCENGINE_REGION=cn-north-1`
 - `VOLCENGINE_TRANSLATE_ENDPOINT=translate.volcengineapi.com`
+
+Configure these environment variables for `synthesizeSpeech`:
+
+- `VOLCENGINE_TTS_APP_ID`
+- `VOLCENGINE_TTS_TOKEN`
+- `VOLCENGINE_TTS_CLUSTER=volcano_tts`
+- `VOLCENGINE_TTS_VOICE_TYPE=BV001_streaming`
+- `VOLCENGINE_TTS_ENDPOINT=openspeech.bytedance.com`
+- `VOLCENGINE_TTS_TIMEOUT_MS=10000`
+
+Configure these environment variables for `evaluatePronunciation`:
+
+- `TENCENT_APP_ID`
+- `TENCENT_SECRET_ID`
+- `TENCENT_SECRET_KEY`
+- `TENCENT_ORAL_SCORE_COEFF=2.5`
+- `TENCENT_ORAL_TIMEOUT_MS=30000`
 
 ## 4. Verification
 
@@ -66,5 +89,7 @@ Configure these environment variables for `translateSentence`:
 - User daily quota blocks automatic translation after the configured limit.
 - Global monthly hard stop blocks automatic translation and still allows manual card saving.
 - Card creation, listing, editing, and detail viewing only return the current user's cards.
+- Card deletion soft-deletes the current user's own card, hides it from lists, and supports undo through `restoreCard`.
 - Review hides the answer first, then persists remembered / not remembered results.
-
+- Pronunciation calls `synthesizeSpeech`, stores generated mp3 files in cloud storage, and reuses `speech_cache` for repeated sentences.
+- Oral evaluation records 16kHz mono mp3, uploads it to cloud storage, calls `evaluatePronunciation`, and displays suggested score, accuracy, fluency, completion, and word feedback.

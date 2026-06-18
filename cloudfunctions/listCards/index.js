@@ -3,6 +3,7 @@ const cloud = require('wx-server-sdk');
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
 const db = cloud.database();
+const _ = db.command;
 async function getUser(openid) {
   const result = await db.collection('users').where({ openid }).limit(1).get();
   return result.data[0] || null;
@@ -21,7 +22,8 @@ exports.main = async (event = {}) => {
   const tag = String(event.tag || '').trim();
   const cardId = String(event.cardId || '').trim();
   const query = {
-    userId: user._id
+    userId: user._id,
+    deletedAt: _.exists(false)
   };
 
   if (cardId) query._id = cardId;
@@ -40,7 +42,10 @@ exports.main = async (event = {}) => {
       })
     : result.data;
 
-  const tags = await db.collection('sentence_cards').where({ userId: user._id }).field({ tags: true }).get();
+  const tags = await db.collection('sentence_cards').where({
+    userId: user._id,
+    deletedAt: _.exists(false)
+  }).field({ tags: true }).get();
   const tagSet = new Set();
   tags.data.forEach((item) => (item.tags || []).forEach((itemTag) => tagSet.add(itemTag)));
 

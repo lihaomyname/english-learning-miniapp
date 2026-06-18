@@ -1,16 +1,81 @@
+.counter-pill {
+  background: #fff;
+  border-radius: 999rpx;
+  box-shadow: 0 10rpx 28rpx rgba(15, 39, 66, 0.08);
+  color: #08766d;
+  font-size: 24rpx;
+  font-weight: 800;
+  padding: 12rpx 20rpx;
+}
+
+.step-card {
+  padding: 28rpx;
+}
+
+.step-title {
+  align-items: center;
+  color: #0f2742;
+  display: flex;
+  font-size: 28rpx;
+  font-weight: 800;
+  margin-bottom: 18rpx;
+}
+
+.step-index {
+  align-items: center;
+  background: #08766d;
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  font-size: 20rpx;
+  height: 34rpx;
+  justify-content: center;
+  margin-right: 12rpx;
+  width: 34rpx;
+}
+
+.optional {
+  color: #a3adb8;
+  font-size: 22rpx;
+  font-weight: 500;
+  margin-left: 10rpx;
+}
+
 .language-row,
 .bottom-actions {
   align-items: center;
   display: grid;
   gap: 20rpx;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin-top: 20rpx;
+}
+
+.language-row picker {
+  min-width: 0;
+}
+
+.language-row .tag {
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .small-button,
 .note-button {
   font-size: 26rpx;
   margin: 0;
+}
+
+.language-row button {
+  box-sizing: border-box;
+  font-size: 26rpx;
+  height: 86rpx;
+  line-height: 1.2;
+  margin: 0;
+  min-width: 0;
+  padding-left: 8rpx;
+  padding-right: 8rpx;
+  white-space: nowrap;
+  width: 100%;
 }
 
 .section-title {
@@ -20,7 +85,7 @@
 }
 
 .result-textarea {
-  min-height: 140rpx;
+  min-height: 138rpx;
 }
 
 .hint {
@@ -30,7 +95,7 @@
 }
 
 .tag-active {
-  background: #0f766e;
+  background: #08766d;
   color: #fff;
 }
 
@@ -38,16 +103,46 @@
   margin-top: 18rpx;
 }
 
+.note-textarea {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(15, 39, 66, 0.10);
+  border-radius: 20rpx;
+  box-sizing: border-box;
+  color: #0f2742;
+  font-size: 28rpx;
+  line-height: 1.55;
+  min-height: 92rpx;
+  padding: 18rpx 20rpx;
+  width: 100%;
+}
+
 .note-item {
-  background: #fff;
-  border-radius: 10rpx;
-  color: #344054;
+  background: #f6fbf9;
+  border-radius: 16rpx;
+  color: #314156;
   font-size: 26rpx;
+  line-height: 1.55;
   margin-top: 12rpx;
   padding: 16rpx;
+  word-break: break-word;
 }
 
 .bottom-actions {
+  background: rgba(251, 246, 236, 0.94);
+  bottom: 0;
+  box-sizing: border-box;
+  column-gap: 18rpx;
   padding-bottom: 36rpx;
+  padding-top: 18rpx;
+  position: sticky;
+  z-index: 5;
 }
 
+.bottom-actions button {
+  box-sizing: border-box;
+  font-size: 30rpx;
+  height: 92rpx;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}

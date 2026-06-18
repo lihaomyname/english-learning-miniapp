@@ -16,6 +16,7 @@ Create these cloud database collections:
 - `users`
 - `sentence_cards`
 - `translation_cache`
+- `speech_cache`
 - `usage_counters`
 - `app_config`
 
@@ -47,6 +48,11 @@ Configure these values as cloud function environment variables:
 - `VOLCENGINE_SECRET_ACCESS_KEY`
 - `VOLCENGINE_REGION`, default `cn-north-1`
 - `VOLCENGINE_TRANSLATE_ENDPOINT`, default `translate.volcengineapi.com`
+- `VOLCENGINE_TTS_APP_ID`
+- `VOLCENGINE_TTS_TOKEN`
+- `VOLCENGINE_TTS_CLUSTER`, default `volcano_tts`
+- `VOLCENGINE_TTS_VOICE_TYPE`, default `BV001_streaming`
+- `VOLCENGINE_TTS_ENDPOINT`, default `openspeech.bytedance.com`
+- `VOLCENGINE_TTS_TIMEOUT_MS`, default `10000`
 
 Keep these values server-side only.
-

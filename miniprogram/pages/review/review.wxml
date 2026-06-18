@@ -1,28 +1,45 @@
 <view class="page">
-  <view class="section">
-    <view class="title">复习模式</view>
-    <view class="subtitle">{{currentIndex + 1}} / {{cards.length || 0}}</view>
+  <view class="page-heading">
+    <view>
+      <view class="title">复习模式</view>
+      <view class="subtitle">先回忆中文，再确认答案。</view>
+    </view>
+    <view class="count-pill">{{currentIndex + 1}}/{{cards.length || 0}}</view>
   </view>
 
   <view wx:if="{{currentCard}}" class="section card review-card">
+    <view class="tag-row">
+      <text wx:for="{{currentCard.tags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
     <view class="sentence-en">{{currentCard.sourceText}}</view>
+    <button class="speaker" bindtap="play">▶</button>
     <view class="answer-box {{answerVisible ? '' : 'answer-hidden'}}">
       <view wx:if="{{answerVisible}}" class="sentence-cn">{{currentCard.translatedText}}</view>
       <view wx:else class="hidden-text">先想一想中文意思和使用场景</view>
     </view>
-    <button class="ghost-button" bindtap="play">播放发音</button>
-    <button wx:if="{{!answerVisible}}" class="secondary-button show-button" bindtap="showAnswer">显示答案</button>
+    <button wx:if="{{!answerVisible}}" class="dark-button show-button" bindtap="showAnswer">显示答案</button>
   </view>
 
   <view wx:if="{{currentCard && answerVisible}}" class="actions">
-    <button class="primary-button" loading="{{saving}}" bindtap="markRemembered">记住了</button>
-    <button class="ghost-button" loading="{{saving}}" bindtap="markNotRemembered">没记住</button>
+    <button class="remember-button" loading="{{saving}}" bindtap="markRemembered">✓ 记住了</button>
+    <button class="forget-button" loading="{{saving}}" bindtap="markNotRemembered">× 没记住</button>
   </view>
 
   <view wx:if="{{!currentCard}}" class="card empty">
-    <view class="section-title">今天没有可复习卡片</view>
-    <view class="subtitle">先记录一句表达，之后这里会出现复习任务。</view>
-    <button class="primary-button" bindtap="goCapture">去记录</button>
+    <block wx:if="{{sessionFinished}}">
+      <view class="section-label">{{remainingCount > 0 ? '本轮复习完成' : '今日复习已完成'}}</view>
+      <view class="subtitle">{{remainingCount > 0 ? '还有 ' + remainingCount + ' 句待复习，返回首页继续下一轮。' : '真棒，今天到期的卡片已经全部复习。'}}</view>
+      <button class="primary-button" bindtap="goHome">返回首页</button>
+    </block>
+    <block wx:elif="{{reviewState === 'empty'}}">
+      <view class="section-label">还没有学习卡片</view>
+      <view class="subtitle">先记录一句表达，明天这里会出现首次复习任务。</view>
+      <button class="primary-button" bindtap="goCapture">去记录</button>
+    </block>
+    <block wx:else>
+      <view class="section-label">今天没有到期卡片</view>
+      <view class="subtitle">卡片到期后会自动出现在这里。</view>
+      <button class="primary-button" bindtap="goHome">返回首页</button>
+    </block>
   </view>
 </view>
-

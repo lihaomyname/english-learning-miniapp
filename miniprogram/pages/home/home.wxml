@@ -1,10 +1,10 @@
 <view class="page">
-  <view class="section header">
+  <view class="page-heading">
     <view>
-      <view class="title">今天学一句</view>
-      <view class="subtitle">收录、复习、再说顺一点。</view>
+      <view class="title">口袋英语</view>
+      <view class="subtitle">每天进步一点点，英语记得牢一点。</view>
     </view>
-    <button class="primary-button capture-button" bindtap="goCapture">记录</button>
+    <view class="profile-dot">L</view>
   </view>
 
   <view wx:if="{{usage.warning || usage.hardStopped || !usage.translationEnabled}}" class="section card warning-card">
@@ -16,27 +16,55 @@
     </view>
   </view>
 
-  <view class="section card review-card" bindtap="goReview">
-    <view class="metric">{{reviewCount}}</view>
-    <view class="card-title">今日建议复习</view>
-    <view class="subtitle">先回忆，再显示答案。</view>
-  </view>
+  <view class="section hero-grid">
+    <view class="card study-card" bindtap="goReview">
+      <view class="card-title">今日复习</view>
+      <view wx:if="{{reviewState === 'pending'}}" class="study-main">
+        <view>
+          <view class="metric">{{reviewCount}}</view>
+          <view class="subtitle">句待复习</view>
+        </view>
+        <view class="progress-ring">
+          <view class="progress-hole"></view>
+        </view>
+      </view>
+      <view wx:else class="study-status study-status-{{reviewState}}">
+        <view wx:if="{{reviewState === 'completed'}}" class="completion-mark">✓</view>
+        <view class="study-status-title">{{reviewContent.title}}</view>
+        <view class="study-status-subtitle">{{reviewContent.subtitle}}</view>
+      </view>
+      <button class="dark-button" catchtap="goReview">{{reviewContent.buttonText}}</button>
+    </view>
 
-  <view class="section nav-grid">
-    <button class="secondary-button" bindtap="goCapture">快速记录</button>
-    <button class="ghost-button" bindtap="goLibrary">我的卡片</button>
+    <view class="quick-card" bindtap="goCapture">
+      <view class="quick-title">快速记录</view>
+      <view class="quick-subtitle">随时记下遇到的好表达</view>
+      <view class="quick-plus">+</view>
+      <view class="book-shape"></view>
+    </view>
   </view>
 
   <view class="section">
-    <view class="section-title">最近添加</view>
+    <view class="section-label">
+      <text>最近添加</text>
+      <text class="muted-link" bindtap="goLibrary">查看全部 ></text>
+    </view>
     <view wx:if="{{!recentCards.length}}" class="empty card">还没有卡片，先记录一句今天会用到的表达。</view>
-    <view wx:for="{{recentCards}}" wx:key="_id" class="card sentence-card" bindtap="goDetail" data-id="{{item._id}}">
+    <view wx:for="{{recentCards}}" wx:key="_id" class="sentence-card" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="new-badge" wx:if="{{index === 0}}">NEW</view>
       <view class="sentence-en">{{item.sourceText}}</view>
       <view class="sentence-cn">{{item.translatedText}}</view>
       <view class="tag-row">
         <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
       </view>
+      <view class="play-pill">▶</view>
     </view>
   </view>
-</view>
 
+  <view class="fake-tabbar">
+    <view class="tab-item active">首页</view>
+    <view class="tab-item" bindtap="goLibrary">卡片</view>
+    <view class="tab-item" bindtap="goReview">复习</view>
+    <view class="tab-item" bindtap="goCapture">记录</view>
+  </view>
+</view>

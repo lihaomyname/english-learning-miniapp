@@ -18,7 +18,11 @@ const requiredFiles = [
   'cloudfunctions/listCards/index.js',
   'cloudfunctions/updateCard/index.js',
   'cloudfunctions/reviewCard/index.js',
-  'cloudfunctions/getHomeSummary/index.js'
+  'cloudfunctions/getHomeSummary/index.js',
+  'cloudfunctions/synthesizeSpeech/index.js',
+  'cloudfunctions/evaluatePronunciation/index.js',
+  'cloudfunctions/deleteCard/index.js',
+  'cloudfunctions/restoreCard/index.js'
 ];
 
 const missing = requiredFiles.filter((file) => !fs.existsSync(path.join(root, file)));

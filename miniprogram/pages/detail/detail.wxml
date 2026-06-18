@@ -1,26 +1,95 @@
 <view class="page">
+  <view wx:if="{{card}}" class="page-heading">
+    <view>
+      <view class="title">句子卡片</view>
+      <view class="subtitle">完整复盘一句以后真的会用的表达。</view>
+    </view>
+    <view class="star">★</view>
+  </view>
+
   <view wx:if="{{card}}" class="section card detail-card">
-    <view class="sentence-en">{{card.sourceText}}</view>
-    <view class="sentence-cn">{{card.translatedText}}</view>
     <view class="tag-row">
       <text wx:for="{{card.tags}}" wx:key="*this" class="tag">{{item}}</text>
     </view>
+    <view class="sentence-en">{{card.sourceText}}</view>
+    <button class="speaker" bindtap="play">▶</button>
+    <view class="sentence-cn">{{card.translatedText}}</view>
     <view class="actions">
       <button class="ghost-button" bindtap="play">播放发音</button>
-      <button class="primary-button" bindtap="startReview">开始复习</button>
+      <button class="secondary-button" bindtap="startReview">开始复习</button>
+    </view>
+  </view>
+
+  <view wx:if="{{card}}" class="section card oral-card">
+    <view class="section-label">跟读评分</view>
+    <view class="oral-copy">先听原音，再读一遍英文句子。我们会给出发音准确度、流利度和完整度。</view>
+    <button
+      class="record-button {{recording ? 'recording' : ''}}"
+      loading="{{evaluating || preparingRecording}}"
+      bindtap="toggleRecord"
+    >
+      {{preparingRecording ? '准备录音中' : (recording ? '结束录音并评分' : '开始跟读')}}
+    </button>
+    <view wx:if="{{preparingRecording}}" class="recording-hint muted">
+      <view class="pulse-dot"></view>
+      <text>正在打开麦克风，看到“正在录音”后再开始读。</text>
+    </view>
+    <view wx:if="{{recording}}" class="recording-hint">
+      <view class="pulse-dot"></view>
+      <text>正在录音，读完后再次点击按钮。</text>
+    </view>
+    <view wx:if="{{evaluationError}}" class="evaluation-error">{{evaluationError}}</view>
+    <view wx:if="{{evaluation}}" class="score-panel">
+      <view class="score-hero">
+        <view class="score-number">{{evaluation.suggestedScore}}</view>
+        <view>
+          <view class="score-text">综合得分</view>
+          <view class="score-advice">{{evaluation.advice}}</view>
+        </view>
+      </view>
+      <view class="score-grid">
+        <view class="score-item">
+          <text class="score-label">准确度</text>
+          <text class="score-value">{{evaluation.accuracyText}}</text>
+          <text class="score-help">单词发音像不像</text>
+        </view>
+        <view class="score-item">
+          <text class="score-label">流利度</text>
+          <text class="score-value">{{evaluation.fluencyText}}</text>
+          <text class="score-help">停顿是否自然</text>
+        </view>
+        <view class="score-item">
+          <text class="score-label">完整度</text>
+          <text class="score-value">{{evaluation.completionText}}</text>
+          <text class="score-help">有没有读完整</text>
+        </view>
+      </view>
+      <view wx:if="{{evaluation.words.length}}" class="word-feedback">
+        <view class="word-feedback-title">单词反馈</view>
+        <view wx:for="{{evaluation.words}}" wx:key="index" class="word-chip {{item.accuracy < 60 ? 'word-weak' : ''}}">
+          <text>{{item.referenceWord}}</text>
+          <text>{{item.feedbackText}}</text>
+        </view>
+      </view>
+      <view wx:if="{{evaluation.improvementTips.length}}" class="improvement-box">
+        <view class="improvement-title">怎么改进</view>
+        <view wx:for="{{evaluation.improvementTips}}" wx:key="index" class="improvement-item">
+          <text class="improvement-index">{{index + 1}}</text>
+          <text>{{item}}</text>
+        </view>
+      </view>
     </view>
   </view>
 
   <view wx:if="{{card}}" class="section card">
-    <view class="section-title">特殊单词备注</view>
+    <view class="section-label">特殊单词 / 备注</view>
     <view wx:if="{{!card.wordNotes.length}}" class="empty">暂无备注。</view>
     <view wx:for="{{card.wordNotes}}" wx:key="index" class="note-item">{{item.text}}</view>
   </view>
 
   <view wx:if="{{card}}" class="section card">
-    <view class="section-title">编辑释义</view>
+    <view class="section-label">编辑释义</view>
     <textarea class="textarea" value="{{editTranslatedText}}" bindinput="onEditTranslatedInput" />
     <button class="secondary-button save-button" loading="{{saving}}" bindtap="saveEdit">保存修改</button>
   </view>
 </view>
-
