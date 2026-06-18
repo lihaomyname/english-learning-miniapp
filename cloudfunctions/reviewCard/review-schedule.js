@@ -34,4 +34,8 @@ function nextSchedule(currentStage, remembered, date = new Date()) {
   };
 }
 
-module.exports = { REVIEW_INTERVAL_DAYS, dateKey, dateKeyAfterDays, nextSchedule };
+function isReviewDue(nextReviewDate, today = dateKey()) {
+  return !nextReviewDate || nextReviewDate <= today;
+}
+
+module.exports = { REVIEW_INTERVAL_DAYS, dateKey, dateKeyAfterDays, isReviewDue, nextSchedule };

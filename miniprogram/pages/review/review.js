@@ -11,7 +11,10 @@ Page({
     saving: false,
     reviewState: 'idle',
     remainingCount: 0,
-    sessionFinished: false
+    sessionFinished: false,
+    sessionHadEarlyReview: false,
+    reviewRulesVisible: false,
+    reviewIntervals: ['1天', '3天', '7天', '15天', '30天']
   },
 
   onLoad() {
@@ -23,9 +26,21 @@ Page({
       cards,
       currentCard: cards[0] || null,
       reviewState,
-      remainingCount: Math.max(0, reviewTotalCount - cards.length)
+      remainingCount: Math.max(0, reviewTotalCount - cards.length),
+      reviewRulesVisible: Boolean(cards.length && !wx.getStorageSync('reviewRulesSeenV1'))
     });
   },
+
+  showReviewRules() {
+    this.setData({ reviewRulesVisible: true });
+  },
+
+  hideReviewRules() {
+    wx.setStorageSync('reviewRulesSeenV1', true);
+    this.setData({ reviewRulesVisible: false });
+  },
+
+  keepReviewRulesOpen() {},
 
   showAnswer() {
     this.setData({ answerVisible: true });
@@ -51,15 +66,19 @@ Page({
       const response = await cloud.reviewCard({ cardId: card._id, result });
       if (!response.ok) throw new Error(response.message || '保存复习结果失败');
       const nextIndex = this.data.currentIndex + 1;
+      const sessionHadEarlyReview = this.data.sessionHadEarlyReview || response.scheduleUpdated === false;
       this.setData({
         currentIndex: nextIndex,
         currentCard: this.data.cards[nextIndex] || null,
-        answerVisible: false
+        answerVisible: false,
+        sessionHadEarlyReview
       });
       if (!this.data.cards[nextIndex]) {
         this.setData({ sessionFinished: true });
         wx.showToast({
-          title: this.data.remainingCount > 0 ? '本轮复习完成' : '今日复习完成',
+          title: sessionHadEarlyReview
+            ? '复习完成'
+            : (this.data.remainingCount > 0 ? '本轮复习完成' : '今日复习完成'),
           icon: 'success'
         });
       }

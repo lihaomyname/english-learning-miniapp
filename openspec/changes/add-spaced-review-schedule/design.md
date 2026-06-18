@@ -42,11 +42,11 @@ The home summary returns `totalCardCount`, `reviewCount`, and `reviewedTodayCoun
 
 This avoids claiming completion for a new or already-mastered empty schedule.
 
-### Separate scheduled review from voluntary practice
+### Protect future schedules by date, regardless of entry point
 
-Review submissions carry a `mode` of `scheduled` or `practice`. Card-detail entry uses practice mode and never changes scheduling fields. Daily-review entry uses scheduled mode, but the cloud function still verifies that `nextReviewDate` is today or earlier before advancing the schedule. This server-side guard prevents stale or incorrect clients from advancing a future card.
+The cloud function compares `nextReviewDate` with the current Asia/Shanghai date for every review submission. If the date is in the future, the interaction completes without changing scheduling or review-result fields. If the card is due, overdue, or legacy data has no date, the result updates the schedule normally. Entry point and client-provided mode do not affect this decision.
 
-The library review shortcut refreshes the home summary and opens only the authoritative due-card batch instead of filtering by `masteryStatus` locally.
+The API returns an internal `scheduleUpdated` boolean so the client can use neutral completion feedback for an early review without exposing scheduling mechanics in a toast.
 
 ### Treat legacy cards as due
 
@@ -65,7 +65,7 @@ Alternative considered:
 - [Fixed intervals ignore individual difficulty] -> Keep the data model small for V1 and leave room for a future adaptive scheduler.
 - [A user may have more due cards than one returned batch] -> Count all due cards while returning a bounded batch; only show the completed state when the full pending count reaches zero.
 - [Older manually remembered cards become due once after deployment] -> Accept this as the safest way to enroll them into the new schedule without silently excluding them forever.
-- [Practice and scheduled review share one screen] -> Carry an explicit mode and render practice-specific completion feedback so users understand that the plan was preserved.
+- [Users may not understand why early review behaves differently] -> Add a first-use review-rules sheet and a persistent lightweight entry on the review page.
 
 ## Migration Plan
 

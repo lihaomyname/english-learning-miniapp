@@ -4,7 +4,13 @@
       <view class="title">复习模式</view>
       <view class="subtitle">先回忆中文，再确认答案。</view>
     </view>
-    <view class="count-pill">{{currentIndex + 1}}/{{cards.length || 0}}</view>
+    <view class="review-heading-meta">
+      <view class="review-rules-link" bindtap="showReviewRules">
+        <text class="review-rules-icon">i</text>
+        <text>复习规则</text>
+      </view>
+      <view class="count-pill">{{currentIndex + 1}}/{{cards.length || 0}}</view>
+    </view>
   </view>
 
   <view wx:if="{{currentCard}}" class="section card review-card">
@@ -27,8 +33,8 @@
 
   <view wx:if="{{!currentCard}}" class="card empty">
     <block wx:if="{{sessionFinished}}">
-      <view class="section-label">{{remainingCount > 0 ? '本轮复习完成' : '今日复习已完成'}}</view>
-      <view class="subtitle">{{remainingCount > 0 ? '还有 ' + remainingCount + ' 句待复习，返回首页继续下一轮。' : '真棒，今天到期的卡片已经全部复习。'}}</view>
+      <view class="section-label">{{sessionHadEarlyReview ? '复习完成' : (remainingCount > 0 ? '本轮复习完成' : '今日复习已完成')}}</view>
+      <view class="subtitle">{{sessionHadEarlyReview ? '这次练习已经完成。' : (remainingCount > 0 ? '还有 ' + remainingCount + ' 句待复习，返回首页继续下一轮。' : '真棒，今天到期的卡片已经全部复习。')}}</view>
       <button class="primary-button" bindtap="goHome">返回首页</button>
     </block>
     <block wx:elif="{{reviewState === 'empty'}}">
@@ -41,5 +47,34 @@
       <view class="subtitle">卡片到期后会自动出现在这里。</view>
       <button class="primary-button" bindtap="goHome">返回首页</button>
     </block>
+  </view>
+
+  <view wx:if="{{reviewRulesVisible}}" class="review-rules-mask" bindtap="hideReviewRules">
+    <view class="review-rules-sheet" catchtap="keepReviewRulesOpen">
+      <view class="sheet-handle"></view>
+      <view class="rules-header">
+        <view class="rules-title">复习规则</view>
+        <view class="rules-close" bindtap="hideReviewRules">×</view>
+      </view>
+      <view class="rules-intro">卡片会在记住后逐步延长复习间隔</view>
+      <view class="rules-timeline">
+        <block wx:for="{{reviewIntervals}}" wx:key="*this">
+          <view wx:if="{{index > 0}}" class="timeline-line"></view>
+          <view class="timeline-step">{{item}}</view>
+        </block>
+      </view>
+      <view class="rule-row">
+        <view class="rule-symbol remembered">✓</view>
+        <view class="rule-label remembered-text">记住了</view>
+        <view class="rule-description">下一次复习间隔会延长</view>
+      </view>
+      <view class="rule-row">
+        <view class="rule-symbol forgotten">×</view>
+        <view class="rule-label forgotten-text">没记住</view>
+        <view class="rule-description">明天再复习一次</view>
+      </view>
+      <view class="early-review-note">提前复习不会改变原定复习日期</view>
+      <button class="rules-confirm" bindtap="hideReviewRules">知道了</button>
+    </view>
   </view>
 </view>

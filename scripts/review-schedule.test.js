@@ -3,6 +3,7 @@ const {
   REVIEW_INTERVAL_DAYS,
   dateKey,
   dateKeyAfterDays,
+  isReviewDue,
   nextSchedule
 } = require('../cloudfunctions/reviewCard/review-schedule');
 const { isDue } = require('../cloudfunctions/getHomeSummary/review-schedule');
@@ -14,6 +15,10 @@ assert.deepStrictEqual(REVIEW_INTERVAL_DAYS, [1, 3, 7, 15, 30]);
 assert.strictEqual(dateKey(reviewTime), '2026-06-18');
 assert.strictEqual(dateKey(new Date('2026-06-18T16:30:00.000Z')), '2026-06-19');
 assert.strictEqual(dateKeyAfterDays(1, reviewTime), '2026-06-19');
+assert.strictEqual(isReviewDue('', '2026-06-18'), true);
+assert.strictEqual(isReviewDue('2026-06-18', '2026-06-18'), true);
+assert.strictEqual(isReviewDue('2026-06-17', '2026-06-18'), true);
+assert.strictEqual(isReviewDue('2026-06-19', '2026-06-18'), false);
 
 assert.deepStrictEqual(nextSchedule(0, true, reviewTime), {
   reviewStage: 1,

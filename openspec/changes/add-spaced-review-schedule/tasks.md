@@ -23,8 +23,8 @@
 
 ## 5. Early Practice Safety
 
-- [ ] 5.1 Add an authoritative cloud and local guard that preserves future-card schedules
-- [ ] 5.2 Mark detail review as practice and daily review as scheduled
-- [ ] 5.3 Refresh the library review entry from the due-card summary
-- [ ] 5.4 Render practice-specific completion feedback
-- [ ] 5.5 Verify early-practice behavior and validate the updated change
+- [x] 5.1 Add an authoritative cloud and local guard that preserves future-card schedules
+- [x] 5.2 Return internal schedule status and render neutral early-review completion feedback
+- [x] 5.3 Add the first-use review-rules bottom sheet
+- [x] 5.4 Keep a lightweight review-rules entry available for reopening
+- [x] 5.5 Verify early-practice behavior and validate the updated change

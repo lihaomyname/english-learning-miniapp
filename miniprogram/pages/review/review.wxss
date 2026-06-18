@@ -8,6 +8,33 @@
   padding: 12rpx 22rpx;
 }
 
+.review-heading-meta {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.review-rules-link {
+  align-items: center;
+  color: #65758b;
+  display: flex;
+  font-size: 23rpx;
+  gap: 8rpx;
+}
+
+.review-rules-icon {
+  align-items: center;
+  border: 2rpx solid #65758b;
+  border-radius: 50%;
+  display: flex;
+  font-size: 18rpx;
+  font-weight: 800;
+  height: 26rpx;
+  justify-content: center;
+  width: 26rpx;
+}
+
 .review-card {
   min-height: 620rpx;
   padding: 34rpx 30rpx;
@@ -99,6 +126,171 @@
   font-weight: 800;
   height: 116rpx;
   margin: 0;
+}
+
+.review-rules-mask {
+  align-items: flex-end;
+  background: rgba(15, 39, 66, 0.52);
+  bottom: 0;
+  display: flex;
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 100;
+}
+
+.review-rules-sheet {
+  animation: sheet-up 220ms ease-out;
+  background: #fffef9;
+  border-radius: 40rpx 40rpx 0 0;
+  box-sizing: border-box;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 18rpx 42rpx calc(34rpx + env(safe-area-inset-bottom));
+  width: 100%;
+}
+
+.sheet-handle {
+  background: #d8d8d5;
+  border-radius: 999rpx;
+  height: 8rpx;
+  margin: 0 auto 24rpx;
+  width: 70rpx;
+}
+
+.rules-header {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 60rpx 1fr 60rpx;
+}
+
+.rules-title {
+  color: #0f2742;
+  font-size: 34rpx;
+  font-weight: 900;
+  grid-column: 2;
+  text-align: center;
+}
+
+.rules-close {
+  color: #0f2742;
+  font-size: 52rpx;
+  font-weight: 300;
+  grid-column: 3;
+  line-height: 1;
+  text-align: right;
+}
+
+.rules-intro {
+  color: #45556a;
+  font-size: 27rpx;
+  margin-top: 38rpx;
+  text-align: center;
+}
+
+.rules-timeline {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin: 32rpx 0 40rpx;
+}
+
+.timeline-step {
+  align-items: center;
+  border: 2rpx solid #159383;
+  border-radius: 50%;
+  color: #08766d;
+  display: flex;
+  flex: 0 0 82rpx;
+  font-size: 24rpx;
+  font-weight: 800;
+  height: 82rpx;
+  justify-content: center;
+}
+
+.timeline-line {
+  background: #71bfb4;
+  height: 2rpx;
+  width: 24rpx;
+}
+
+.rule-row {
+  align-items: center;
+  display: grid;
+  gap: 16rpx;
+  grid-template-columns: 48rpx 116rpx 1fr;
+  margin: 22rpx 22rpx;
+}
+
+.rule-symbol {
+  align-items: center;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  font-size: 26rpx;
+  font-weight: 900;
+  height: 44rpx;
+  justify-content: center;
+  width: 44rpx;
+}
+
+.remembered {
+  background: #159383;
+}
+
+.forgotten {
+  background: #ff6a2a;
+}
+
+.rule-label {
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.remembered-text {
+  color: #08766d;
+}
+
+.forgotten-text {
+  color: #ef5b23;
+}
+
+.rule-description {
+  color: #45556a;
+  font-size: 25rpx;
+}
+
+.early-review-note {
+  background: #edf8f5;
+  border-radius: 18rpx;
+  color: #438f86;
+  font-size: 24rpx;
+  margin: 34rpx 0 26rpx;
+  padding: 18rpx 20rpx;
+  text-align: center;
+}
+
+.rules-confirm {
+  background: #0f2742;
+  border-radius: 999rpx;
+  color: #fff;
+  font-size: 29rpx;
+  font-weight: 800;
+  height: 88rpx;
+  margin: 0;
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .remember-button {

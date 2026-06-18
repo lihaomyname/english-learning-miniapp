@@ -137,8 +137,13 @@ function localUpdateCard(payload = {}) {
 function localReviewCard(payload = {}) {
   const cards = getLocalCards();
   const result = payload.result === 'remembered' ? 'remembered' : 'notRemembered';
+  let scheduleUpdated = true;
   const next = cards.map((card) => {
     if (card._id !== payload.cardId) return card;
+    if (!isDue(card)) {
+      scheduleUpdated = false;
+      return card;
+    }
     const schedule = nextSchedule(card.reviewStage, result === 'remembered');
     return {
       ...card,
@@ -152,7 +157,7 @@ function localReviewCard(payload = {}) {
     };
   });
   setLocalCards(next);
-  return Promise.resolve({ ok: true });
+  return Promise.resolve({ ok: true, scheduleUpdated });
 }
 
 function localDeleteCard(payload = {}) {

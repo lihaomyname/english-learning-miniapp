@@ -31,15 +31,26 @@ The system SHALL consider a card due whenever its next review date is today or e
 - **THEN** the next review date is calculated from the day the user actually reviewed it
 
 ### Requirement: Early practice preserves the review plan
-The system SHALL allow a user to practise a card before its due date without advancing its review stage, changing its next review date, or counting it as completed scheduled work.
+The system SHALL preserve the review stage and next review date whenever a card is reviewed before its due date, regardless of how the user entered the review screen.
 
-#### Scenario: User practises from card details
-- **WHEN** a user starts a voluntary practice from a card detail page and submits a result
-- **THEN** the system completes the practice interaction without modifying the card's review schedule
+#### Scenario: User reviews a future card
+- **WHEN** a user submits either result for a card whose next review date is later than today
+- **THEN** the system completes the interaction without modifying the card's schedule or formal review counters
 
-#### Scenario: Client submits a future card as scheduled review
-- **WHEN** a scheduled-review request targets a card whose next review date is later than today
-- **THEN** the cloud function treats it as practice and leaves the review schedule unchanged
+#### Scenario: Card is due or overdue
+- **WHEN** a user submits a result for a card whose next review date is today or earlier
+- **THEN** the system updates the schedule according to the submitted result
+
+### Requirement: Users can understand the review schedule
+The system SHALL provide an unobtrusive explanation of the fixed review intervals and early-review behavior from the review screen.
+
+#### Scenario: User enters review for the first time
+- **WHEN** the user opens a review session and has not previously dismissed the explanation
+- **THEN** the system displays the review-rules sheet once
+
+#### Scenario: User wants to read the rules again
+- **WHEN** the user selects the persistent `复习规则` entry
+- **THEN** the system displays the same explanation without interrupting the current card state
 
 ### Requirement: Existing cards join the schedule safely
 The system SHALL treat active cards without scheduling fields as due for review and SHALL populate their scheduling fields when they are reviewed.
