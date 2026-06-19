@@ -13,6 +13,10 @@ page {
   padding: 44rpx 32rpx 40rpx;
 }
 
+.page-with-tabbar {
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
+}
+
 .section {
   margin-bottom: 30rpx;
 }

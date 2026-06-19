@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page page-with-tabbar">
   <view class="page-heading">
     <view>
       <view class="title">口袋英语</view>
@@ -61,10 +61,5 @@
     </view>
   </view>
 
-  <view class="fake-tabbar">
-    <view class="tab-item active">首页</view>
-    <view class="tab-item" bindtap="goLibrary">卡片</view>
-    <view class="tab-item" bindtap="goReview">复习</view>
-    <view class="tab-item" bindtap="goCapture">记录</view>
-  </view>
+  <app-tabbar active="home" review-count="{{reviewCount}}" />
 </view>

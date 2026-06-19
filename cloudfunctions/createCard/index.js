@@ -23,6 +23,8 @@ exports.main = async (event = {}) => {
 
   const sourceText = String(event.sourceText || '').trim();
   const translatedText = String(event.translatedText || '').trim();
+  const sourceLibraryPackId = String(event.sourceLibraryPackId || '').trim().slice(0, 80);
+  const sourceLibraryItemId = String(event.sourceLibraryItemId || '').trim().slice(0, 80);
   if (!sourceText) return fail('EMPTY_SOURCE_TEXT', '请输入原句');
   if (!translatedText) return fail('EMPTY_TRANSLATED_TEXT', '请填写释义');
 
@@ -38,6 +40,8 @@ exports.main = async (event = {}) => {
     pronunciationAudioUrl: event.pronunciationAudioUrl || '',
     tags: Array.isArray(event.tags) ? event.tags.filter(Boolean).slice(0, 8) : [],
     wordNotes: Array.isArray(event.wordNotes) ? event.wordNotes.slice(0, 20) : [],
+    sourceLibraryPackId,
+    sourceLibraryItemId,
     masteryStatus: 'new',
     reviewCount: 0,
     rememberedCount: 0,

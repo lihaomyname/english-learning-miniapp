@@ -2,6 +2,9 @@
   "pages": [
     "pages/login/login",
     "pages/home/home",
+    "pages/expression-library/expression-library",
+    "pages/expression-pack/expression-pack",
+    "pages/expression-confirm/expression-confirm",
     "pages/capture/capture",
     "pages/library/library",
     "pages/detail/detail",

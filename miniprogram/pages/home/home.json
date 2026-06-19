@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "口袋英语"
+  "navigationBarTitleText": "口袋英语",
+  "usingComponents": {
+    "app-tabbar": "/components/app-tabbar/app-tabbar"
+  }
 }

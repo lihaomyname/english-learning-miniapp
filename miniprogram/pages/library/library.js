@@ -13,12 +13,23 @@ Page({
     cards: [],
     swipeStates: {},
     undoVisible: false,
-    lastDeletedCardId: ''
+    lastDeletedCardId: '',
+    reviewCount: 0
   },
 
   onShow() {
     if (!auth.requireLogin()) return;
     this.loadCards();
+    this.loadReviewCount();
+  },
+
+  async loadReviewCount() {
+    try {
+      const result = await cloud.getHomeSummary();
+      if (result.ok) this.setData({ reviewCount: Number(result.reviewCount) || 0 });
+    } catch (error) {
+      // Card management remains usable if the summary is temporarily unavailable.
+    }
   },
 
   onKeywordInput(event) {
@@ -170,16 +181,6 @@ Page({
   },
 
   goHome() {
-    wx.navigateBack({ delta: 1 });
-  },
-
-  goReview() {
-    const reviewCards = this.data.cards.filter((card) => card.masteryStatus !== 'remembered');
-    wx.setStorageSync('reviewCards', reviewCards);
-    wx.navigateTo({ url: '/pages/review/review' });
-  },
-
-  showComingSoon() {
-    wx.showToast({ title: '个人中心 V1 暂未开放', icon: 'none' });
+    wx.reLaunch({ url: '/pages/home/home' });
   }
 });

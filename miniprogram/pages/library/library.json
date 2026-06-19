@@ -1,4 +1,6 @@
 {
-  "navigationBarTitleText": "我的卡片"
+  "navigationBarTitleText": "我的卡片",
+  "usingComponents": {
+    "app-tabbar": "/components/app-tabbar/app-tabbar"
+  }
 }
-

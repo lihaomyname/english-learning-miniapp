@@ -213,33 +213,3 @@
   transform: translateY(-50%);
   width: 56rpx;
 }
-
-.fake-tabbar {
-  align-items: center;
-  background: rgba(255, 254, 249, 0.96);
-  border: 1rpx solid rgba(15, 39, 66, 0.08);
-  border-radius: 28rpx;
-  bottom: 24rpx;
-  box-shadow: 0 16rpx 44rpx rgba(15, 39, 66, 0.10);
-  display: grid;
-  gap: 8rpx;
-  grid-template-columns: repeat(4, 1fr);
-  left: 32rpx;
-  padding: 12rpx;
-  position: sticky;
-  right: 32rpx;
-}
-
-.tab-item {
-  border-radius: 18rpx;
-  color: #8a95a3;
-  font-size: 22rpx;
-  padding: 14rpx 0;
-  text-align: center;
-}
-
-.tab-item.active {
-  background: #e8f5f1;
-  color: #08766d;
-  font-weight: 800;
-}

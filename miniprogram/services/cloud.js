@@ -89,6 +89,8 @@ function localCreateCard(payload) {
     pronunciationAudioUrl: payload.pronunciationAudioUrl || '',
     tags: payload.tags || [],
     wordNotes: payload.wordNotes || [],
+    sourceLibraryPackId: payload.sourceLibraryPackId || '',
+    sourceLibraryItemId: payload.sourceLibraryItemId || '',
     masteryStatus: 'new',
     reviewCount: 0,
     rememberedCount: 0,
@@ -105,6 +107,8 @@ function localCreateCard(payload) {
 }
 
 function localListCards(payload = {}) {
+  const page = Math.max(Number(payload.page || 1), 1);
+  const pageSize = Math.min(Math.max(Number(payload.pageSize || 20), 1), 50);
   const keyword = String(payload.keyword || '').toLowerCase();
   const tag = String(payload.tag || '');
   const cardId = String(payload.cardId || '');
@@ -116,7 +120,14 @@ function localListCards(payload = {}) {
   }
   const tagSet = new Set();
   getLocalCards().filter((card) => !card.deletedAt).forEach((card) => (card.tags || []).forEach((item) => tagSet.add(item)));
-  return Promise.resolve({ ok: true, cards, tags: Array.from(tagSet), page: 1, pageSize: cards.length });
+  const start = (page - 1) * pageSize;
+  return Promise.resolve({
+    ok: true,
+    cards: cards.slice(start, start + pageSize),
+    tags: Array.from(tagSet),
+    page,
+    pageSize
+  });
 }
 
 function localUpdateCard(payload = {}) {
