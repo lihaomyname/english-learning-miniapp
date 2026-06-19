@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "表达库",
+  "usingComponents": {
+    "app-tabbar": "/components/app-tabbar/app-tabbar"
+  }
+}

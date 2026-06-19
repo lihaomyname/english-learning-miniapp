@@ -1,0 +1,15 @@
+<view class="tabbar-shell">
+  <view
+    wx:for="{{items}}"
+    wx:key="key"
+    class="tabbar-item {{active === item.key ? 'active' : ''}} {{item.primary ? 'primary' : ''}}"
+    bindtap="navigate"
+    data-key="{{item.key}}"
+  >
+    <view class="icon-shell">
+      <image class="tabbar-icon" src="{{active === item.key ? item.activeIcon : item.icon}}" mode="aspectFit" />
+      <view wx:if="{{item.key === 'review' && reviewCount > 0}}" class="review-badge">{{reviewCount > 99 ? '99+' : reviewCount}}</view>
+    </view>
+    <text class="tabbar-label">{{item.label}}</text>
+  </view>
+</view>

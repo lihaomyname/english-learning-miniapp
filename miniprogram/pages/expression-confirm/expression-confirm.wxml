@@ -1,0 +1,49 @@
+<view wx:if="{{item}}" class="page confirm-page">
+  <view class="source-badge">来自：{{pack.title}}</view>
+
+  <view class="step-section">
+    <view class="step-title"><text class="step-index">1</text>中文表达</view>
+    <view class="source-card">
+      <view class="source-text">{{item.text}}</view>
+      <view class="source-divider"></view>
+      <view class="source-context">场景：{{item.context}}</view>
+    </view>
+  </view>
+
+  <view class="step-section">
+    <view class="step-heading">
+      <view class="step-title"><text class="step-index">2</text>英文翻译</view>
+      <view class="retranslate" bindtap="translate">{{translating ? '翻译中...' : '重新翻译'}}</view>
+    </view>
+    <textarea
+      class="translation-input"
+      maxlength="200"
+      placeholder="翻译结果，可手动修改"
+      value="{{translatedText}}"
+      bindinput="onTranslatedInput"
+    />
+    <view wx:if="{{translationMessage}}" class="translation-message">{{translationMessage}}</view>
+    <button class="pronunciation-button" bindtap="play">播放发音</button>
+  </view>
+
+  <view class="step-section">
+    <view class="step-title"><text class="step-index">3</text>标签</view>
+    <view class="tag-row">
+      <view
+        wx:for="{{tagOptions}}"
+        wx:key="*this"
+        class="confirm-tag {{selectedTagsMap[item] ? 'active' : ''}}"
+        bindtap="toggleTag"
+        data-tag="{{item}}"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <view class="confirm-actions">
+    <view class="review-note">保存后，明天开始首次复习</view>
+    <view class="action-row">
+      <button class="back-button" bindtap="navigateBack">返回</button>
+      <button class="save-button" loading="{{saving}}" bindtap="saveCard">保存卡片</button>
+    </view>
+  </view>
+</view>

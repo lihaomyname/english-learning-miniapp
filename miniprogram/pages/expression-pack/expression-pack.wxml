@@ -1,0 +1,43 @@
+<view wx:if="{{pack}}" class="page page-with-tabbar pack-page">
+  <view class="pack-heading">
+    <view class="title">{{pack.title}}</view>
+    <view class="pack-level">{{pack.items.length}}句 · {{pack.level}}</view>
+    <view class="subtitle">{{pack.description}}</view>
+  </view>
+
+  <view class="progress-card">
+    <view class="progress-label">已加入 {{addedCount}}/{{pack.items.length}}</view>
+    <view class="progress-track">
+      <view class="progress-value" style="width: {{pack.items.length ? addedCount / pack.items.length * 100 : 0}}%;"></view>
+    </view>
+  </view>
+
+  <scroll-view class="category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="category-row">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="category-chip {{activeCategory === item ? 'active' : ''}}"
+        bindtap="selectCategory"
+        data-category="{{item}}"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="expression-list">
+    <view wx:for="{{visibleItems}}" wx:key="id" class="expression-row">
+      <view class="expression-copy">
+        <view class="expression-text">{{item.text}}</view>
+        <view class="expression-context">{{item.context}}</view>
+      </view>
+      <button
+        class="add-button {{item.addedCardId ? 'added' : ''}}"
+        bindtap="selectItem"
+        data-item-id="{{item.id}}"
+        data-card-id="{{item.addedCardId}}"
+      >{{item.addedCardId ? '✓ 已加入' : '+ 加入'}}</button>
+    </view>
+  </view>
+
+  <app-tabbar active="expression-library" review-count="{{reviewCount}}" />
+</view>

@@ -1,0 +1,64 @@
+<view class="page page-with-tabbar expression-page">
+  <view class="library-heading">
+    <view class="title">表达库</view>
+    <view class="subtitle">从常用中文出发，学会真正会用的英文</view>
+  </view>
+
+  <view class="search-shell">
+    <icon type="search" size="20" color="#a2a9b2" />
+    <input class="search-input" placeholder="搜索想表达的中文" value="{{keyword}}" bindinput="onKeywordInput" />
+  </view>
+
+  <view class="category-row">
+    <view
+      wx:for="{{categories}}"
+      wx:key="*this"
+      class="category-chip {{activeCategory === item ? 'active' : ''}}"
+      bindtap="selectCategory"
+      data-category="{{item}}"
+    >{{item}}</view>
+  </view>
+
+  <view class="section-heading">
+    <text>全部词包</text>
+    <text class="section-count">{{filteredPacks.length}}个</text>
+  </view>
+
+  <view wx:if="{{filteredPacks.length}}" class="pack-grid">
+    <view wx:for="{{filteredPacks}}" wx:key="id" class="pack-card pack-{{item.accent}}" bindtap="openPack" data-id="{{item.id}}">
+      <view class="pack-copy">
+        <view class="pack-category">{{item.category}}</view>
+        <view class="pack-title">{{item.title}}</view>
+        <view class="pack-meta">{{item.items.length}}句 · {{item.level}}</view>
+      </view>
+      <image class="pack-cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="pack-arrow">›</view>
+    </view>
+  </view>
+  <view wx:else class="empty-state">暂时没有匹配的词包</view>
+
+  <view class="recommendation-section">
+    <view class="section-heading recent-heading">
+      <text>今日推荐</text>
+      <view wx:if="{{recommendationPoolSize > recommendedItems.length}}" class="change-button" bindtap="changeRecommendations" hover-class="change-button-active">换一批</view>
+    </view>
+    <view wx:if="{{recommendedItems.length}}" class="expression-list">
+      <view wx:for="{{recommendedItems}}" wx:key="id" class="expression-row">
+        <view class="expression-copy">
+          <view class="expression-text">{{item.text}}</view>
+          <view class="expression-context"><text class="mini-tag">{{item.tags[0]}}</text>{{item.context}}</view>
+        </view>
+        <button
+          class="add-button {{item.addedCardId ? 'added' : ''}}"
+          bindtap="selectItem"
+          data-pack-id="{{item.packId}}"
+          data-item-id="{{item.id}}"
+          data-card-id="{{item.addedCardId}}"
+        >{{item.addedCardId ? '✓ 已加入' : '+ 加入'}}</button>
+      </view>
+    </view>
+    <view wx:else class="recommendation-empty">暂时没有匹配的推荐表达</view>
+  </view>
+
+  <app-tabbar active="expression-library" review-count="{{reviewCount}}" />
+</view>
