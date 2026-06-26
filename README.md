@@ -30,3 +30,4 @@ Advanced features such as recording comparison, pronunciation scoring, OCR impor
 npm run verify
 npm run openspec:validate
 ```
+# english-learning-miniapp
